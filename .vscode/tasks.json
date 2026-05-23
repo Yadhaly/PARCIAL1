@@ -1,0 +1,22 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Run Swift",
+            "type": "shell",
+            "command": "$files = Get-ChildItem -Path '${fileDirname}' -Filter '*.swift' | ForEach-Object { $_.FullName }; swiftc @files -o '${fileDirname}/${fileBasenameNoExtension}.exe'",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Execute Swift",
+            "type": "shell",
+            "command": "${fileDirname}/${fileBasenameNoExtension}.exe",
+            "dependsOn": "Run Swift",
+            "problemMatcher": []
+        }
+    ]
+}
